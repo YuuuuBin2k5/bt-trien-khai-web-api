@@ -36,5 +36,5 @@ Server chạy mặc định tại `http://localhost:3000`. Import tệp `BT_Trie
 
 ## 4. Liên kết nộp bài
 
-- **GitHub Repository:** `<Điền link repo GitHub của bạn>`
-- **Render Backend URL:** `<Điền link https://<service>.onrender.com sau khi deploy>`
+- **GitHub Repository:** https://github.com/YuuuuBin2k5/bt-trien-khai-web-api
+- **Render Backend URL:** https://bt-trien-khai-web-api.onrender.com/
