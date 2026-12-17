@@ -1,0 +1,19 @@
+{
+  "name": "bt-trien-khai-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend RESTful API cung cấp thông tin trung tâm tin học và danh sách khóa học (Node.js + Express, deploy Render).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

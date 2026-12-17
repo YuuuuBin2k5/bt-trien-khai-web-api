@@ -1,0 +1,209 @@
+{
+  "info": {
+    "name": "BT_TrienKhaiWeb - IT Center Courses API",
+    "description": "Postman Collection kiem thu 5 API cua Trung tam Tin hoc (chay Local http://localhost:3000 hoac doi bien baseUrl sang link Render https://<ten-service>.onrender.com).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - GET /health (Kiem tra trang thai Server)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Server status ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - GET /api/center (Thong tin trung tam)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/center"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json().data;",
+              "pm.test('Du thong tin trung tam', () => { pm.expect(d.name).to.be.a('string'); pm.expect(d.address).to.be.a('string'); pm.expect(d.phone).to.be.a('string'); pm.expect(d.email).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - GET /api/courses (Toan bo danh sach khoa hoc)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Co danh sach khoa hoc', () => pm.expect(pm.response.json().data.length).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - GET /api/courses?status=true (Loc khoa hoc dang mo)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?status=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"],
+          "query": [{ "key": "status", "value": "true" }]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "const list = pm.response.json().data;",
+              "pm.test('Tat ca khoa hoc deu dang mo', () => pm.expect(list.every(c => c.status === true)).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - GET /api/courses/1 (Chi tiet khoa hoc id=1)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Dung id=1', () => pm.expect(pm.response.json().data.id).to.eql(1));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - GET /api/courses/999 (Khong tim thay khoa hoc -> 404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses/999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404 Not Found', () => pm.response.to.have.status(404));",
+              "pm.test('success false', () => pm.expect(pm.response.json().success).to.be.false);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - GET /api/courses/search?name=React (Tim kiem React)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=React",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [{ "key": "name", "value": "React" }]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Co ket qua React', () => pm.expect(pm.response.json().total).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - GET /api/courses/search?name=react (Khong phan biet hoa thuong)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=react",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [{ "key": "name", "value": "react" }]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Khong phan biet hoa thuong', () => pm.expect(pm.response.json().total).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - GET /api/courses/search?name=Python (Truong hop khong khop)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=Python",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [{ "key": "name", "value": "Python" }]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('total = 0', () => pm.expect(pm.response.json().total).to.eql(0));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
